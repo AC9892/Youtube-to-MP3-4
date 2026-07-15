@@ -1,0 +1,5 @@
+customtkinter>=5.2.2
+yt-dlp>=2025.6.25
+Pillow>=10.4.0
+requests>=2.32.0
+pyinstaller>=6.8.0
