@@ -1,11 +1,12 @@
-# YouTube to MP3 Desktop App
+# YouTube Media Downloader
 
-A simple Windows-friendly desktop app for downloading YouTube audio as MP3 files.
+A Windows-friendly desktop app for downloading YouTube audio and video files.
 
 ## Features
 
 - YouTube URL input with paste-from-clipboard.
-- MP3 download using `yt-dlp`.
+- Audio and video download modes.
+- MP3 and basic video downloads using `yt-dlp`.
 - Bitrate selector: 128, 192, 256, and 320 kbps.
 - Manual save folder picker, with fallback to a saved default folder.
 - Local settings file stored in your user config folder.
@@ -18,7 +19,7 @@ A simple Windows-friendly desktop app for downloading YouTube audio as MP3 files
 - Optional metadata fetch for video title and thumbnail.
 - Dark/light appearance toggle.
 - Queue support for multiple links.
-- Filename format setting.
+- Filename template setting with custom placeholders.
 - Optional audio volume normalization.
 
 ## Requirements

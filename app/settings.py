@@ -13,7 +13,31 @@ class AppSettings:
     default_download_folder: str = str(Path.home() / "Downloads")
     theme: str = "System"
     filename_format: str = "Title"
+    custom_filename_template: str = "{channel} - {title}"
+    auto_fetch_pasted_urls: bool = True
+    ask_save_each_download: bool = False
+    start_downloads_after_adding: bool = False
+    default_audio_format: str = "MP3"
+    default_bitrate: str = "192 kbps"
     normalize_audio: bool = False
+    preserve_metadata: bool = True
+    embed_thumbnail: bool = True
+    delete_temp_files: bool = True
+    default_video_container: str = "MP4"
+    default_video_resolution: str = "Best available"
+    default_video_codec: str = "Auto"
+    default_frame_rate: str = "Auto"
+    max_simultaneous_downloads: int = 1
+    retry_failed_downloads: bool = False
+    max_retry_count: int = 1
+    interface_scale: str = "100%"
+    spacing_mode: str = "Comfortable"
+    show_thumbnails: bool = True
+    reduce_animations: bool = False
+    ffmpeg_location: str = ""
+    downloader_location: str = ""
+    temp_folder: str = ""
+    log_level: str = "Normal"
     show_download_console: bool = False
     history: list[dict[str, str]] = field(default_factory=list)
 

@@ -1,1 +1,1 @@
-"""YouTube to MP3 desktop app package."""
+"""YouTube Media Downloader desktop app package."""

@@ -28,6 +28,41 @@ def build_filename(title: str, channel: str, upload_date: str, filename_format: 
     return sanitize_filename(safe_title)
 
 
+def build_filename_from_template(
+    title: str,
+    channel: str,
+    upload_date: str,
+    filename_format: str,
+    *,
+    media_id: str = "",
+    resolution: str = "",
+    output_format: str = "mp3",
+    custom_template: str = "{title}",
+) -> str:
+    pretty_date = format_upload_date(upload_date) if upload_date else ""
+    template_map = {
+        "Title": "{title}",
+        "Title - Channel": "{title} - {channel}",
+        "Channel - Title": "{channel} - {title}",
+        "Title - ID": "{title} - {id}",
+        "Upload Date - Title": "{date} - {title}",
+        "Custom": custom_template or "{title}",
+    }
+    template = template_map.get(filename_format, "{title}")
+    values = {
+        "title": title or "audio",
+        "channel": channel or "Unknown Channel",
+        "id": media_id or "unknown",
+        "date": pretty_date or "unknown-date",
+        "resolution": resolution or "audio",
+        "format": output_format.lower(),
+    }
+    filename = template
+    for key, value in values.items():
+        filename = filename.replace("{" + key + "}", value)
+    return sanitize_filename(filename)
+
+
 def format_upload_date(upload_date: str) -> str:
     try:
         return datetime.strptime(upload_date, "%Y%m%d").strftime("%Y-%m-%d")
